@@ -3,6 +3,7 @@ import {
   CLIENT_STRINGS_REF as referenceClientStrings
 } from '@/assets/data'
 import type { TranslationDict } from '@/assets/data'
+import { PARSER_CLIENT_STRING_ALIASES as generatedClientStringAliases } from './client-string-variants.generated'
 
 // Only include keys that need parser-side compatibility variants.
 // Keeping this list narrow reduces type churn when syncing upstream.
@@ -30,22 +31,8 @@ export type ClientStringRegexKey = {
 type ClientStringAliasMap = Partial<Record<ClientStringVariantKey, readonly string[]>>
 type ClientStringStripResult = { matched: boolean, value: string }
 
-// Parser-only compatibility aliases supplement localized client strings.
-const PARSER_CLIENT_STRING_ALIASES: ClientStringAliasMap = {
-  SPLIT: ['分裂(Split)'],
-  PREFIX_MODIFIER: ['▲ 前缀词缀'],
-  SUFFIX_MODIFIER: ['▽ 后缀词缀'],
-  IMPLICIT_MODIFIER: ['基底词缀'],
-  FRACTURED_PREFIX: ['分裂 ▲ 前缀词缀', '破碎的 ▲ 前缀词缀', '分裂 前缀词缀'],
-  FRACTURED_SUFFIX: ['分裂 ▽ 后缀词缀', '破碎的 ▽ 后缀词缀', '分裂 后缀词缀'],
-  CRAFTED_PREFIX: ['大师工艺 ▲ 前缀词缀', '大师级 ▲ 前缀词缀', '大师 前缀词缀'],
-  CRAFTED_SUFFIX: ['大师工艺 ▽ 后缀词缀', '大师级 ▽ 后缀词缀', '大师 后缀词缀'],
-  RARE_ONLY_PREFIX: ['仅限稀有 ▲ 前缀词缀'],
-  RARE_ONLY_SUFFIX: ['仅限稀有 ▽ 后缀词缀'],
-  CORRUPTED_IMPLICIT: ['腐化基底词缀'],
-  UNSCALABLE_VALUE: [' — 数值不可估量', ' — 数值不可调整'],
-  MEMORY_STRANDS: ['记忆丝缕: ']
-}
+// Generated from the exported ClientStrings tables by the Helper project.
+const PARSER_CLIENT_STRING_ALIASES: ClientStringAliasMap = generatedClientStringAliases
 
 /**
  * Returns the canonical translation value together with any parser-only
@@ -63,7 +50,9 @@ export function getClientStringVariants (
 ): readonly string[] {
   const canonical = clientStrings[key]
   const aliases = PARSER_CLIENT_STRING_ALIASES[key] ?? []
-  return canonical === undefined ? aliases : [canonical, ...aliases]
+  return canonical === undefined
+    ? aliases
+    : [...new Set([canonical, ...aliases])]
 }
 
 function getSortedClientStringVariants (key: ClientStringVariantKey): string[] {
