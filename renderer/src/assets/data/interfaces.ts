@@ -123,6 +123,13 @@ export interface MercenaryBuild {
   }>
 }
 
+export interface Patrons {
+  exportedAt: number
+  activeTotal: number
+  sources: Array<{ from: string, months: number, style: number }>
+  cnSources?: Patrons['sources']
+}
+
 export interface TranslationDict {
   RARITY_NORMAL: string
   RARITY_MAGIC: string
@@ -155,7 +162,6 @@ export interface TranslationDict {
   SOCKETS: string
   QUALITY: string
   MEMORY_STRANDS: string
-  STORED_EXPERIENCE: string
   PHYSICAL_DAMAGE: string
   ELEMENTAL_DAMAGE: string
   CRIT_CHANCE: string
@@ -200,6 +206,7 @@ export interface TranslationDict {
   QUALITY_DIVERGENT: RegExp
   QUALITY_PHANTASMAL: RegExp
   AREA_LEVEL: string
+  STORED_EXPERIENCE: string
   HEIST_WINGS_REVEALED: string
   HEIST_BLUEPRINT_TARGET: string
   HEIST_BLUEPRINT_ENCHANTS: string

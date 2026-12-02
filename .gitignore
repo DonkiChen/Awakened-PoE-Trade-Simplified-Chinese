@@ -22,9 +22,5 @@ yarn-error.log*
 
 # Electron-builder output
 /dist_electron
-
-# vitepress
-docs/.vitepress/dist
-docs/.vitepress/cache
 /price.json
 /price_ninja.json
