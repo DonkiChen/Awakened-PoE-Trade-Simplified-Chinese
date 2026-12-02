@@ -87,7 +87,6 @@ const parsers: Array<ParserFn | { virtual: VirtualParserFn, /** 加个名称, �
   parseModifiers, // scourge
   parseModifiers, // implicit
   parseModifiers, // explicit
-  parseLens,
   { virtual: augmentModifiers, name: 'augmentModifiers' },
   { virtual: transformToLegacyModifiers, name: 'transformToLegacyModifiers' },
   { virtual: parseFractured, name: 'parseFractured' },
@@ -1010,15 +1009,14 @@ function parseSentinelCharge (section: string[], item: ParsedItem) {
 function parseFacetorsLens (section: string[], item: ParsedItem) {
   if (item.info.refName !== "Facetor's Lens") return 'PARSER_SKIPPED'
 
-  if (section.length === 1) {
-    if (section[0].startsWith(_$.STORED_EXPERIENCE)) {
-      item.storedExperience = Number(section[0]
-        .slice(_$.STORED_EXPERIENCE.length)
-        .replaceAll(/\D/g, ''))
-      return 'SECTION_PARSED'
-    }
-  }
-  return 'SECTION_SKIPPED'
+  const line = section.find(line => line.startsWith(_$.STORED_EXPERIENCE))
+  if (!line) return 'SECTION_SKIPPED'
+
+  const experience = line.slice(_$.STORED_EXPERIENCE.length).replaceAll(/\D/g, '')
+  if (!experience) return 'SECTION_SKIPPED'
+
+  item.storedExperience = Number(experience)
+  return 'SECTION_PARSED'
 }
 
 function parseScryingOrb (section: string[], item: ParsedItem) {
@@ -1350,16 +1348,6 @@ function parseFilledCoffin (section: string[], item: ParsedItem) {
   parseStatsFromMod(lines, item, { info: modInfo, stats: [] })
 
   return 'SECTION_PARSED'
-}
-
-function parseLens (section: string[], item: ParsedItem) {
-  for (const line of section) {
-    if (line.startsWith(_$.STORED_EXPERIENCE)) {
-      item.storedExperience = parseInt(line.slice(_$.STORED_EXPERIENCE.length).replace(/,/g, ''), 10)
-      return 'SECTION_PARSED'
-    }
-  }
-  return 'PARSER_SKIPPED'
 }
 
 function markupConditionParser (text: string) {

@@ -74,13 +74,6 @@ export function createFilters (
     }
   }
 
-  if (item.storedExperience) {
-    filters.storedExperience = {
-      value: item.storedExperience,
-      disabled: false
-    }
-  }
-
   if (item.category === ItemCategory.Invitation) {
     filters.searchExact = {
       baseType: item.info.name,

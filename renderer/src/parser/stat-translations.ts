@@ -87,7 +87,6 @@ function * _statPlaceholderGenerator (stat: string) {
   const withPlaceholders = stat
     .replaceAll('()', '') // when GGG didn't provide advanced desc, like in "Passives in Radius of Wicked Ward() can be Allocated"
     .replaceAll('(...)', '') // remove stat value ranges which are described textually
-    .replaceAll('\u200B', '') // remove zwsp
     .replaceAll(' ', ' ') // replace nbsp to normal space
     .replaceAll(/(?<value>(?<!\d|\))[+-]?\d+(?:\.\d+)?)(?:\((?<min>.[^)-]*)(?:-(?<max>[^)]+))?\))?/g, (_, roll: string, min?: string, max?: string) => {
       if (min != null && max == null) {

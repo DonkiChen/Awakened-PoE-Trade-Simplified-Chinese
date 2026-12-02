@@ -36,8 +36,8 @@
             <th v-if="filters.quality || item.category === 'Gem'" :class="$style.tableHeading">
               <div class="px-2">{{ t(':quality') }}</div>
             </th>
-            <th v-if="filters.storedExperience" class="trade-table-heading">
-              <div class="px-2" style="width: max-content;">{{ t(':stored_experience') }}</div>
+            <th v-if="item.info.refName === `Facetor's Lens`" :class="$style.tableHeading">
+              <div class="px-2">{{ t(':stored_experience') }}</div>
             </th>
             <th :class="[$style.tableHeading, { 'w-full': !showSeller }]">
               <div class="pr-2 pl-4">
@@ -68,7 +68,7 @@
               <td v-if="filters.itemLevel" class="px-2 whitespace-nowrap text-right">{{ result.itemLevel }}</td>
               <td v-if="item.category === 'Gem'" class="pl-2 whitespace-nowrap">{{ result.level }}</td>
               <td v-if="filters.quality || item.category === 'Gem'" class="px-2 whitespace-nowrap text-blue-400 text-right">{{ result.quality }}</td>
-              <td v-if="filters.storedExperience" class="px-2 whitespace-nowrap text-blue-400 text-right">{{ result.storedExperience }}</td>
+              <td v-if="item.info.refName === `Facetor's Lens`" class="px-2 text-right">{{ result.storedExperience }}</td>
               <td class="pr-2 pl-4 whitespace-nowrap">
                 <div class="inline-flex items-center">
                   <div :class="[$style.accountStatus, $style[result.accountStatus]]"></div>

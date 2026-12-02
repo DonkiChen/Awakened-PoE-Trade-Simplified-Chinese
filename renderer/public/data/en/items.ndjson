@@ -4706,4 +4706,3 @@
 {"name":"Zerphi's Last Breath","refName":"Zerphi's Last Breath","namespace":"UNIQUE","unique":{"base":"Grand Mana Flask","disenchantValue":106.41},"icon":"https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvWmVycGhpc0xhc3RCcmVhdGgiLCJ3IjoxLCJoIjoyLCJzY2FsZSI6MSwibGV2ZWwiOjF9XQ/bf8cb7b943/ZerphisLastBreath.png"}
 {"name":"Frayed Thread","refName":"Frayed Thread","namespace":"ITEM","tradeTag":"frayed-thread","icon":"https://cdn.poedb.tw/image/Art/2DItems/Currency/Threads/FrayedThread.webp"}
 {"name":"The Covetous Dark","refName":"The Covetous Dark","namespace":"UNIQUE","unique":{"base":"Eye Gouger"},"icon":"https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Claws/Eyethief_Tier00.webp"}
-{"name":"Facetor's Lens","refName":"Facetor's Lens","namespace":"ITEM","icon":"https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1FeHBlcmllbmNlIiwidyI6MSwiaCI6MSwic2NhbGUiOjF9XQ/4e718312e1/CurrencyGemExperience.png"}
