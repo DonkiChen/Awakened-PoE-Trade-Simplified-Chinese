@@ -427,13 +427,13 @@ function parseNamePlate (section: string[]) {
 
   let name: string
   if (line != null) {
-    name = markupConditionParser(line)
+    name = normalizeNamePlateLine(line)
   } else {
     return err('item.parse_error')
   }
 
   line = section.shift()
-  const baseType = line && markupConditionParser(line)
+  const baseType = line && normalizeNamePlateLine(line)
 
   const item: ParserState = {
     rarity: undefined,
@@ -1350,7 +1350,7 @@ function parseFilledCoffin (section: string[], item: ParsedItem) {
   return 'SECTION_PARSED'
 }
 
-function markupConditionParser (text: string) {
+function normalizeNamePlateLine (text: string) {
   // ignores state set by <<set:__>>
   // always evaluates first condition to true <if:__>{...}
   // full markup: https://gist.github.com/SnosMe/151549b532df8ea08025a76ae2920ca4
@@ -1362,7 +1362,8 @@ function markupConditionParser (text: string) {
       : ''
   })
 
-  return text
+  // The price patch appends a price to the item name or base type.
+  return text.replace(/\[\d+(?:\.\d{1,2})?[cd]\]$/, '')
 }
 
 function parseStatsFromMod (lines: string[], item: ParsedItem, modifier: ParsedModifier) {
